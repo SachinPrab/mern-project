@@ -1,63 +1,41 @@
-#### **Project Title**  
-**MERN Stack CRUD Application** – A dynamic web app with Zustand state management,JWT,bcrypt and Chakra UI among others.  
+# MERN Full-Stack Product Store & AI Assistant 🛒✨
 
-[![Live Demo](https://img.shields.io/badge/demo-live-brightgreen)](https://mern-project-zl0e.onrender.com)
+A full-stack e-commerce and product management dashboard built with the **MERN stack**, featuring a **RAG-powered AI Shopping Assistant** (Google Gemini), **Email-based Multi-Factor Authentication (MFA)**, **OTP Password Recovery**, and full CRUD inventory management.
 
-#### **🔹 Key Features**  
-✅ **Full CRUD Operations** – Create, read, update, and delete data via a React frontend and Node.js API.  
-✅ **Modern State Management** – Used **Zustand** to handle global state (e.g., form data, UI toggles).  
-✅ **Responsive UI** – Built with **Chakra UI** for clean, reusable components (modals, forms, alerts).
-✅ **Authentication** – Created using **JWT and bcryptjs** for logging into the web application and signing in for first time users.
+🔗 **Live Demo:** [https://mern-project-zl0e.onrender.com](https://mern-project-zl0e.onrender.com)  
+*(Note: Hosted on Render's free tier — initial load may take ~60 seconds if the server is waking from a cold start.)*
 
-#### **🔹 Tech Stack**  
-- **Frontend**: React, Zustand, Chakra UI
-- **Backend**: Node.js, Express, MongoDB  
-- **Tools**: Postman (API testing), Git, VSCode
-- **Security**: bcryptjs, jsonwebtoken, cookie-parser, cors
-- **Build Tool**: Vite
-- **Environment & Config**: dotenv (environment variables),cross-env (environment variables across platforms)
-- **Development Environment**:Visual Studio Code (IDE),Git (version control),npm (package manager)
+---
 
-### **🤝 Inviting Contributors (README.md Section)**  
-#### **🔹 Want to Contribute?**  
-I welcome improvements, bug fixes, or new features! Here’s how to get started:  
+## 🔹 Key Features
 
-1. **Fork the repo** and clone it locally:  
-   ```bash
-   git clone https://github.com/SachinPrab/mern-project.git
-   ```
-   
-2. **Create a branch** for your changes:  
-   ```bash
-   git checkout -b feature/your-feature-name
-   ```  
-3. **Commit and push** your changes, then open a **Pull Request** with a clear description.  
+* **✨ RAG-Powered AI Store Assistant:** Integrated Google Gemini (`@google/genai`) with live MongoDB product catalog context to answer customer questions, compare prices, and recommend items in real time.
+* **🔐 Multi-Factor Authentication (MFA) & Password Reset:** Added optional per-account 2FA and secure "Forgot Password" recovery using 6-digit expiring OTPs hashed with `bcryptjs` and delivered via the Brevo HTTPS API.
+* **🛡️ HTTP-Only Cookie Authentication:** Stateful session management with `jsonwebtoken`, `bcryptjs`, and environment-aware HTTP-only cookies.
+* **📦 Full CRUD Product Management:** Create, view, update, and delete products with instant UI updates via Zustand global state management.
+* **🎨 Responsive UI & Dark Mode:** Built with Chakra UI components, modals, pin-code inputs, toast notifications, and light/dark theme switching.
 
-#### **🔹 First-Time Contributors Welcome!**  
-- Need help? DM me or comment on an issue!  
+---
 
-#### **🔹 Collaboration Guidelines**  
-- **Code Style**: Follow existing patterns (e.g., Chakra UI for components, Zustand for state).  
-- **Testing**: Test API endpoints in Postman and UI interactions manually.  
-- **Documentation**: Update the README if adding new features.
+## 🔹 Tech Stack
 
-## 🧠 Backend Knowledge Summary (MERN Stack)
+* **Frontend:** React 18, Vite, Chakra UI, Zustand, React Router DOM, Axios
+* **Backend:** Node.js, Express.js, MongoDB, Mongoose (MVC Architecture)
+* **AI & Email Services:** Google Gemini API (`@google/genai`), Brevo Transactional Email API
+* **Security & Auth:** JWT (`jsonwebtoken`), `bcryptjs`, `cookie-parser`, `cors`, HTTP-only cookies
+* **Deployment & Tooling:** Render, MongoDB Atlas, Git/GitHub, Postman
 
-I’ve built a full-fledged backend using the **MERN stack**, with a strong understanding of **RESTful API development** using **Express.js** and **MongoDB**. I structured the codebase following the **MVC architecture**, organizing logic into separate folders for **controllers**, **models**, and **routes** to maintain modularity and clean separation of concerns. The **MongoDB connection** logic is isolated in a `db.js` file inside the `config` folder, using **Mongoose** to define schemas and interact with the database.
+---
 
-I’ve also implemented JWT-based authentication, allowing users to sign up, log in, and log out securely. Passwords are hashed with bcryptjs, and jsonwebtoken is used to sign and verify tokens. Authentication state is managed using HTTP-only cookies, providing a secure and scalable solution for session management.
+## ⚙️ Environment Variables
 
-I've also used 
-**React(with Vite as build tool),
-React Router DOM (for routing) and
-Axios (for HTTP requests)** as well as used **Zustand** for state management and **ContextAPI** for auth state.
+Create a `.env` file in the root directory and configure the following variables:
 
-I’ve implemented all asynchronous operations using `async/await` within `try/catch` blocks for proper **error handling** and reliability. Sensitive configuration details like database URIs are stored in environment variables using **dotenv** to keep them secure. I also successfully **deployed** the application to **Render** after pushing the code to **GitHub**, and connected it to a live **MongoDB Atlas** instance.
-
-I can confidently explain how each part of the backend interacts and contributes to the overall functionality of the application.
-
-⚠️ Note: This project is currently using a hardcoded localhost API for backend access, which will cause login errors unless run locally with the backend server active. Planned improvement: switch to environment-based API URLs for production support.support
-
-
-**UPDATE**: App has been fully deployed and is now operational on Render. Enjoy exploring the full experience live! 
-
+```env
+PORT=5000
+MONGO_URI=your_mongodb_atlas_connection_string
+JWT_SECRET=your_jwt_secret_key
+GEMINI_API_KEY=your_google_gemini_api_key
+BREVO_API_KEY=your_brevo_api_key
+EMAIL_USER=your_verified_sender_email
+NODE_ENV=development
