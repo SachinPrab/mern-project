@@ -44,3 +44,48 @@ export const checkAuth = async () => {
     throw error.response?.data || { message: 'Auth check failed' };
   }
 };
+
+export const askStoreAI = async (question) => {
+  try {
+    const response = await api.post('/ai/ask', { question });
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || { message: 'Failed to get AI response' };
+  }
+};
+
+export const verifyMfa = async (payload) => {
+  try {
+    const response = await api.post('/users/verify-mfa', payload);
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || { message: 'MFA verification failed' };
+  }
+};
+
+export const forgotPassword = async (email) => {
+  try {
+    const response = await api.post('/users/forgot-password', { email });
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || { message: 'Failed to send reset code' };
+  }
+};
+
+export const resetPassword = async (payload) => {
+  try {
+    const response = await api.post('/users/reset-password', payload);
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || { message: 'Password reset failed' };
+  }
+};
+
+export const toggleMfa = async () => {
+  try {
+    const response = await api.post('/users/toggle-mfa');
+    return response.data;
+  } catch (error) {
+    throw error.response?.data || { message: 'Failed to toggle MFA' };
+  }
+};

@@ -1,22 +1,43 @@
 import { Button, Container, Flex, HStack, Text, useColorMode, useToast } from "@chakra-ui/react";
 import { Link, useNavigate } from "react-router-dom";
-
-import { PlusSquareIcon } from "@chakra-ui/icons";
+import { PlusSquareIcon, LockIcon } from "@chakra-ui/icons";
 import { IoMoon } from "react-icons/io5";
 import { LuSun } from "react-icons/lu";
 import { useAuth } from "../context/AuthContext";
-import { logoutUser } from "../services/api";
+import { logoutUser, toggleMfa } from "../services/api";
 
 const Navbar = () => {
 	const { colorMode, toggleColorMode } = useColorMode();
-	const { isAuthenticated, setIsAuthenticated } = useAuth();
+	const { isAuthenticated, setIsAuthenticated, user, setUser } = useAuth();
 	const navigate = useNavigate();
 	const toast = useToast();
+
+	const handleToggleMfa = async () => {
+		try {
+			const data = await toggleMfa();
+			setUser((prev) => ({ ...prev, mfaEnabled: data.mfaEnabled }));
+			toast({
+				title: data.message,
+				status: "success",
+				duration: 3000,
+				isClosable: true,
+			});
+		} catch (error) {
+			toast({
+				title: "Error updating MFA",
+				description: error.message,
+				status: "error",
+				duration: 3000,
+				isClosable: true,
+			});
+		}
+	};
 
 	const handleLogout = async () => {
 		try {
 			await logoutUser();
 			setIsAuthenticated(false);
+			setUser(null);
 			toast({
 				title: "Logged out successfully",
 				status: "success",
@@ -40,10 +61,7 @@ const Navbar = () => {
 				h={16}
 				alignItems={"center"}
 				justifyContent={"space-between"}
-				flexDir={{
-					base: "column",
-					sm: "row",
-				}}
+				flexDir={{ base: "column", sm: "row" }}
 			>
 				<Text
 					fontSize={{ base: "22", sm: "28" }}
@@ -56,14 +74,23 @@ const Navbar = () => {
 					<Link to={"/"}>Product Store 🛒</Link>
 				</Text>
 
-				<HStack spacing={4} alignItems={"center"}>
+				<HStack spacing={3} alignItems={"center"}>
 					{isAuthenticated ? (
 						<>
 							<Link to={"/create"}>
-								<Button>
+								<Button title="Create Product">
 									<PlusSquareIcon fontSize={20} />
 								</Button>
 							</Link>
+							<Button
+								onClick={handleToggleMfa}
+								colorScheme={user?.mfaEnabled ? "green" : "gray"}
+								variant="outline"
+								leftIcon={<LockIcon />}
+								size="md"
+							>
+								{user?.mfaEnabled ? "MFA: ON" : "MFA: OFF"}
+							</Button>
 							<Button onClick={handleLogout} colorScheme="red">
 								Logout
 							</Button>

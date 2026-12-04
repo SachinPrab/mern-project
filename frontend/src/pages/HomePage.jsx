@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { useEffect } from "react";
 import { useProductStore } from "../store/product"; // Make sure this path is correct
 import ProductCard from "../components/ProductCard"; // Import your ProductCard component
-
+import AiAssistant from "../components/AiAssistant";
 const HomePage = () => {
 	const { fetchProducts, products } = useProductStore();
 
@@ -12,7 +12,7 @@ const HomePage = () => {
 	}, [fetchProducts]);
 
 	return (
-		<Container maxW={"container.sm"} p={4}>
+		<Container maxW={"container.lg"} p={4}>
 			<VStack spacing={8}>
 				<Text
 					fontSize={"30px"}
@@ -23,7 +23,8 @@ const HomePage = () => {
 				>
 					Current Products 🚀
 				</Text>
-
+				
+				<AiAssistant/>
 				{products.length > 0 ? (
 					<SimpleGrid columns={{ base: 1, sm: 2, md: 3 }} spacing={10} w={"full"}>
 						{products.map((product) => (
